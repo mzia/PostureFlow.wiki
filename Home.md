@@ -7,8 +7,10 @@ Welcome to the official **PostureFlow** Wiki! Here you will find project trackin
 ## 🧭 Wiki Directory
 
 * **[[Project-Roadmap]]** — Comprehensive phase-by-phase development roadmap, milestones, completed deliverables, and upcoming features.
+* **[[macOS-Implementation]]** — In-depth architectural specification, Swift 6 implementation, Packet Filter (`pfctl`) anchoring, and Apple Silicon power management guide.
 * **[Repository README](https://github.com/mzia/PostureFlow#readme)** — Quick start, installation options, profiles reference, and hardware features.
 * **[System Architecture](https://github.com/mzia/PostureFlow#-system-design--architecture)** — Deep architectural layers, Mermaid diagrams, D-Bus API specifications, and Polkit security boundaries.
+
 
 ---
 
