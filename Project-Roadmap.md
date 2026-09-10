@@ -15,7 +15,7 @@ This page serves as the single source of truth for **PostureFlow** development m
 | **5** | **Floating Desktop Settings GUI** | ✅ **Completed** | `egui`/`eframe` floating window, tabbed profile editor, live safety tester, 1-click import/export |
 | **6** | **Flatpak Sandboxing & Distribution** | ✅ **Completed** | Flathub-compliant Flatpak manifest, desktop portal permissions, offline vendored cargo sources |
 | **7** | **Autonomous Context & Security Cockpit** | ✅ **Completed** | Auto-Flow network engine, App Triggers procfs scanner, Port Inspector, 100-pt scoring, CPU EPP & BadUSB |
-| **8** | **Circadian & Scheduled Flow** | ⏳ **In Progress** | Time-of-day / calendar posture shifts, night wind-down, battery-critical emergency power fallback |
+| **8** | **Circadian & Scheduled Flow** | ✅ **Completed** | Time-of-day automation, midnight crossover, emergency battery fallback & recovery |
 | **9** | **Enterprise Fleet Sync & Telemetry** | 🔮 *Planned* | Remote posture attestation, fleet compliance reports, WireGuard/Tailscale posture sync |
 
 ---
@@ -74,14 +74,31 @@ This page serves as the single source of truth for **PostureFlow** development m
   * Baseline state preservation with clean, transparent auto-revert upon process termination.
   * Dedicated GUI tab and in-app rule creator.
 
+### ✅ Phase 8: Circadian & Scheduled Flow
+* **Circadian Time-of-Day Schedule Engine:**
+  * Declarative scheduling rules (`/etc/postureflow/schedule.toml`) with standard time ranges (`09:00 - 18:00`) and midnight-crossing overnight windows (`23:00 - 07:00`).
+  * Granular day-of-week filters (e.g. `Monday - Friday` vs. `Saturday, Sunday`).
+  * 10-second background ticker in `postureflow-daemon` coordinating with App Triggers (`app_trigger_active` priority).
+* **Battery-Critical Emergency Power Fallback:**
+  * Linux sysfs battery and AC supply monitor (`/sys/class/power_supply/BAT*` and `AC*`).
+  * Peripheral HID/stylus battery filtering to accurately detect primary system battery level.
+  * Autonomous emergency override when battery dips below critical threshold (<15%): locks down to `travel` profile, forces CPU EPP to `power`, kills Bluetooth radio (`rfkill block bluetooth`).
+  * Automatic post-emergency recovery back to normal schedule or baseline posture when AC adapter is reconnected or battery recovers.
+* **COSMIC Panel Applet Integration:**
+  * Live schedule time window and battery emergency status in the popover menu.
+  * Master toggle for scheduled automation with instant desktop notifications.
+* **Floating Settings GUI Cockpit:**
+  * Dedicated **`🕒 Schedule & Battery`** navigation tab.
+  * Live status banner with current local time, active schedule window, battery percentage, and AC power status.
+  * Interactive emergency fallback threshold slider (5%-30%), CPU EPP selector, and Bluetooth radio kill toggle.
+  * Schedule windows list with status badges and an in-app window creation form with midnight crossover support.
+* **CLI & Shell Completions:**
+  * `postureflow --schedule` (or `-c` / `--circadian`) formatted telemetry output.
+  * Bash and Zsh tab completions for all schedule flags.
+
 ---
 
 ## ⏳ Upcoming Initiatives
-
-### ⏳ Phase 8: Circadian & Scheduled Flow
-* [ ] **Circadian Schedule Engine:** Time-of-day automation rules (e.g., auto-switch to `Work` at 09:00, switch to `Home` at 18:00, enable `Secure` overnight).
-* [ ] **Calendar & Meeting Integration:** Detect scheduled video calls or calendar blocks to silence non-critical notifications and optimize CPU EPP for battery efficiency.
-* [ ] **Battery-Critical Emergency Fallback:** Automatically transition to maximum stealth and battery preservation (`power` EPP, aggressive display lock, radios down) when battery drops below 15%.
 
 ### 🔮 Phase 9: Enterprise Fleet Sync & Attestation
 * [ ] **Remote Attestation:** Cryptographically signed security posture reports for enterprise MDM and compliance verification.
