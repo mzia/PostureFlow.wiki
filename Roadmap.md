@@ -16,7 +16,8 @@ This page serves as the single source of truth for **PostureFlow** development m
 | **6** | **Flatpak Sandboxing & Distribution** | ✅ **Completed** | Flathub-compliant Flatpak manifest, desktop portal permissions, offline vendored cargo sources |
 | **7** | **Autonomous Context & Security Cockpit** | ✅ **Completed** | Auto-Flow network engine, App Triggers procfs scanner, Port Inspector, 100-pt scoring, CPU EPP & BadUSB |
 | **8** | **Circadian & Scheduled Flow** | ✅ **Completed** | Time-of-day automation, midnight crossover, emergency battery fallback & recovery |
-| **9** | **Enterprise Fleet Sync & Telemetry** | 🔮 *Planned* | Remote posture attestation, fleet compliance reports, WireGuard/Tailscale posture sync |
+| **9** | **macOS Swift Expansion & Apple Silicon Power** | 🏗️ **In Progress** | SwiftUI `MenuBarExtra`, `pfctl` anchor engine, `CoreWLAN` Auto-Flow, `SMAppService` privileged helper |
+| **10** | **Enterprise Fleet Sync & Telemetry** | ❄️ *On Ice* | Remote posture attestation, fleet compliance reports, WireGuard/Tailscale posture sync |
 
 ---
 
@@ -100,11 +101,23 @@ This page serves as the single source of truth for **PostureFlow** development m
   * `postureflow --schedule` (or `-c` / `--circadian`) formatted telemetry output.
   * Bash and Zsh tab completions for all schedule flags.
 
+### 🏗️ Phase 9: macOS Swift Expansion & Apple Silicon Power
+* **SwiftUI `MenuBarExtra` Status Indicator:** Native macOS menu bar status item with dynamic SF Symbols (`house.fill`, `briefcase.fill`, `chevron.left.forwardslash.chevron.right`, `airplane`) and profile color accents.
+* **Privileged Helper Tool (`SMAppService.daemon`):** Clean separation of privilege; unprivileged GUI/CLI communicating with root helper daemon (`com.postureflow.helper`) over typed Mach XPC.
+* **Packet Filter (`pfctl`) Anchoring Engine:** Dedicated anchor at `/etc/pf.anchors/com.postureflow` maintaining strict perimeter defense without mutating system `/etc/pf.conf`.
+* **Zero-Overhead Event-Driven Engines:**
+  * Auto-Flow via `CoreWLAN` (`CWWiFiClient`) and `NWPathMonitor` for network shifts and VPN (`utun*`) detection.
+  * App-Aware Dynamic Triggers via `NSWorkspace.notificationCenter` for instant elevation during video calls (Zoom, Teams, Slack) and developer workflows.
+  * Circadian scheduler for time-of-day automation.
+* **Apple Silicon Hardware Power Management:** Native programmatic control of macOS Low Power Mode (`pmset lowpowermode`) and display sleep timeouts (`pmset displaysleep`), with battery telemetry via `IOPowerSources`.
+* **Terminal CLI & Multi-Target SwiftPM Package:** Standalone `postureflow` macOS CLI, full unit test suites, and GitHub Actions CI workflow (`macos-14`).
+
 ---
 
 ## ⏳ Upcoming Initiatives
 
-### 🔮 Phase 9: Enterprise Fleet Sync & Attestation
+### ❄️ Phase 10: Enterprise Fleet Sync & Attestation *(On Ice)*
 * [ ] **Remote Attestation:** Cryptographically signed security posture reports for enterprise MDM and compliance verification.
 * [ ] **Tailscale / WireGuard Policy Sync:** Dynamic firewall rules synchronized with VPN mesh node access lists.
 * [ ] **Unified Fleet Deployments:** Export and deploy hardened organizational postures across fleets of developer workstations.
+
