@@ -35,9 +35,13 @@ This page serves as the single source of truth for **PostureFlow** development m
 * **CLI Completions & Man Pages:** Full `man postureflow` Linux man page and tab-completions for Bash and Zsh.
 * **Automated CI/CD:** GitHub Actions workflow executing safety invariant tests, D-Bus integration tests, and generating release assets.
 
-### ✅ Phase 3: Desktop Top Bar & COSMIC Panel Applet
-* **StatusNotifierItem Integration:** Native system tray applet (`postureflow-applet`) rendering high-DPI symbolic icons matching active desktop theme colors.
-* **`DBusMenu` Popover:** Instant one-click profile switcher, power status display, and direct settings launcher.
+### ✅ Phase 3: Desktop Top Bar & COSMIC / Ubuntu System Tray Indicator
+* **Universal StatusNotifierItem Integration:** Native system tray applet (`postureflow-applet`) compatible with both Pop!_OS COSMIC Desktop (`cosmic-applet-status-area`) and standard Ubuntu Desktop (GNOME Shell with `gnome-shell-extension-appindicator` / Ayatana).
+* **On-the-Fly ARGB32 Pixmap Rendering:** Supplies built-in 24x24 and 32x32 raw ARGB32 pixel buffers directly over D-Bus, guaranteeing crisp, pixel-perfect rendering across COSMIC, Ubuntu GNOME, KDE Plasma, and Wayland bars without depending on external theme caches.
+* **Custom High-Contrast Status SVGs:** Dedicated vector status icons installed in `/usr/share/icons/hicolor/scalable/status/` (`postureflow-home-symbolic`, `postureflow-work-symbolic`, `postureflow-dev-symbolic`, `postureflow-travel-symbolic`).
+* **Rich Live Hover Tooltip:** Hovering over the tray indicator displays real-time posture status: active mode, Posture Score (0-100%, Grade), Auto-Flow status & SSID, App-Aware Triggers, and Circadian Schedule.
+* **Seamless Local Session Polkit Authorization:** Configured Polkit policy allowing active local desktop sessions to cycle profiles effortlessly without intrusive password popups.
+* **`DBusMenu` Popover:** Instant one-click profile switcher, power status display, automation toggles, and direct settings launcher.
 * **Profile Cycling:** Left-click cycling through postures directly from the top panel.
 * **Desktop Notifications:** User notifications dispatched over `org.freedesktop.Notifications`.
 * **Session Watchdog:** Automatic reconnection and re-registration across desktop shell restarts.
