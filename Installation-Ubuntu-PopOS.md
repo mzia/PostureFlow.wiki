@@ -18,7 +18,7 @@
 ---
 
 ## 📦 Package Options
-* **Debian Package:** `dist/postureflow_1.0.0_amd64.deb` (Pre-built in repository)
+* **Debian Package:** `dist/postureflow_1.0.1_amd64.deb` (Pre-built in repository)
 * **Automated Source Installer:** `install.sh`
 
 ---
@@ -36,7 +36,7 @@
 2. Install the `.deb` package using `apt`:
    ```bash
    sudo apt update
-   sudo apt install -y ./dist/postureflow_1.0.0_amd64.deb
+   sudo apt install -y ./dist/postureflow_1.0.1_amd64.deb
    ```
    > `apt` automatically installs all required runtime libraries and systemd units.
 
