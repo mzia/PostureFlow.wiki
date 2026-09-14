@@ -15,9 +15,9 @@ This page serves as the single source of truth for **PostureFlow** development m
 | **5** | **Floating Desktop Settings GUI** | ✅ **Completed** | `egui`/`eframe` floating window, tabbed profile editor, live safety tester, 1-click import/export |
 | **6** | **Flatpak Sandboxing & Distribution** | ✅ **Completed** | Flathub-compliant Flatpak manifest, desktop portal permissions, offline vendored cargo sources |
 | **7** | **Autonomous Context & Security Cockpit** | ✅ **Completed** | Auto-Flow network engine, App Triggers procfs scanner, Port Inspector, 100-pt scoring, CPU EPP & BadUSB |
-| **8** | **Circadian & Scheduled Flow** | ✅ **Completed** | Time-of-day automation, midnight crossover, emergency battery fallback & recovery |
-| **9** | **macOS Swift Expansion & Apple Silicon Power** | 🏗️ **In Progress** | SwiftUI `MenuBarExtra`, `pfctl` anchor engine, `CoreWLAN` Auto-Flow, `SMAppService` privileged helper |
-| **10** | **Enterprise Fleet Sync & Telemetry** | ❄️ *On Ice* | Remote posture attestation, fleet compliance reports, WireGuard/Tailscale posture sync |
+| **9** | **macOS Swift Expansion & Apple Silicon Power** | ✅ **Completed** | SwiftUI `MenuBarExtra`, `pfctl` anchor engine, `CoreWLAN` Auto-Flow, `SMAppService` privileged helper, DMG drag-and-drop installer |
+| **10** | **Developer Service Lifecycle & Mesh Tunnel Auto-Flow** | ✅ **Completed** | Auto-suspend/resume Docker containers (`docker pause/unpause`), systemd user service lifecycle, WireGuard/Tailscale mesh auto-routing |
+| **11** | **Enterprise Fleet Sync & Telemetry** | ❄️ *On Ice* | Remote posture attestation, fleet compliance reports, WireGuard/Tailscale posture sync |
 
 ---
 
@@ -101,7 +101,7 @@ This page serves as the single source of truth for **PostureFlow** development m
   * `postureflow --schedule` (or `-c` / `--circadian`) formatted telemetry output.
   * Bash and Zsh tab completions for all schedule flags.
 
-### 🏗️ Phase 9: macOS Swift Expansion & Apple Silicon Power
+### ✅ Phase 9: macOS Swift Expansion & Apple Silicon Power
 * **SwiftUI `MenuBarExtra` Status Indicator:** Native macOS menu bar status item with dynamic SF Symbols (`house.fill`, `briefcase.fill`, `chevron.left.forwardslash.chevron.right`, `airplane`) and profile color accents.
 * **Privileged Helper Tool (`SMAppService.daemon`):** Clean separation of privilege; unprivileged GUI/CLI communicating with root helper daemon (`com.postureflow.helper`) over typed Mach XPC.
 * **Packet Filter (`pfctl`) Anchoring Engine:** Dedicated anchor at `/etc/pf.anchors/com.postureflow` maintaining strict perimeter defense without mutating system `/etc/pf.conf`.
@@ -110,13 +110,31 @@ This page serves as the single source of truth for **PostureFlow** development m
   * App-Aware Dynamic Triggers via `NSWorkspace.notificationCenter` for instant elevation during video calls (Zoom, Teams, Slack) and developer workflows.
   * Circadian scheduler for time-of-day automation.
 * **Apple Silicon Hardware Power Management:** Native programmatic control of macOS Low Power Mode (`pmset lowpowermode`) and display sleep timeouts (`pmset displaysleep`), with battery telemetry via `IOPowerSources`.
+* **DMG Drag-and-Drop Packaging:** Self-contained disk image (`PostureFlow_1.0.0.dmg`) and universal tarball for macOS 14 Sonoma and macOS 15 Sequoia.
 * **Terminal CLI & Multi-Target SwiftPM Package:** Standalone `postureflow` macOS CLI, full unit test suites, and GitHub Actions CI workflow (`macos-14`).
+
+### ✅ Phase 10: Developer Service Lifecycle & Mesh Tunnel-Aware Auto-Flow
+* **Automated Docker Lifecycle Management:**
+  * Declarative `manage_docker = true` hook in developer profile (`dev`).
+  * Instant auto-suspension (`docker pause $(docker ps -q)`) upon switching away from developer postures to conserve CPU, battery, and memory.
+  * Instant resumption (`docker unpause`) upon entering developer postures.
+* **Granular Systemd & Shell Lifecycle Hooks:**
+  * Profiles support declarative `on_enter` and `on_exit` shell command hooks and `manage_systemd_services` lifecycle orchestration.
+  * Allows developer databases (PostgreSQL, Redis, MySQL), background workers, and local servers to spin down cleanly outside work/dev hours.
+* **Tailscale & WireGuard Mesh Tunnel-Aware Auto-Flow:**
+  * Direct `/sys/class/net` kernel interface scanner and NetworkManager monitor discovering unmanaged VPN interfaces (`tailscale0`, `wg*`, `zt*`, `warp*`).
+  * Granular `vpn_rules` supporting wildcard and exact matching to dynamically shift into designated profiles (e.g. Tailscale $\rightarrow$ `dev`, Corporate WireGuard $\rightarrow$ `work`).
+  * Cross-platform support across Linux and Windows 11.
+* **Security Cockpit GUI & Settings Orchestrator Integration:**
+  * New **"🪝 Hooks & Services"** subtab in the Profile Editor for configuring Docker lifecycle automation, systemd services, and enter/exit shell commands.
+  * Live status display for detected mesh tunnels with color-coded badges in the Auto-Flow cockpit.
+  * Interactive VPN & Mesh Tunnel Routing Rule creator with real-time deletion and saving.
 
 ---
 
 ## ⏳ Upcoming Initiatives
 
-### ❄️ Phase 10: Enterprise Fleet Sync & Attestation *(On Ice)*
+### ❄️ Phase 11: Enterprise Fleet Sync & Attestation *(On Ice)*
 * [ ] **Remote Attestation:** Cryptographically signed security posture reports for enterprise MDM and compliance verification.
 * [ ] **Tailscale / WireGuard Policy Sync:** Dynamic firewall rules synchronized with VPN mesh node access lists.
 * [ ] **Unified Fleet Deployments:** Export and deploy hardened organizational postures across fleets of developer workstations.
