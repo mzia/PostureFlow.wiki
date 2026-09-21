@@ -2,9 +2,9 @@
 
 > **Dynamic security posture, Apple Silicon hardware power management, and lifestyle workflow orchestrator for macOS.**
 
-`PostureFlow for macOS` brings the contextual security, hardware power scaling, and automated posture switching of PostureFlow to macOS (Ventura 13, Sonoma 14, Sequoia 15+) and Apple Silicon MacBooks (M1/M2/M3/M4). 
+`PostureFlow for macOS` brings the contextual security, hardware power scaling, and automated posture switching of PostureFlow to macOS (Ventura 13, Sonoma 14, Sequoia 15, and macOS 27) and Apple Silicon MacBooks (M1/M2/M3/M4). 
 
-Built natively in modern **Swift 5.9+ / Swift 6** with **SwiftUI**, it integrates into the macOS Menu Bar via `MenuBarExtra`, providing visual status, 1-click posture cycling, autonomous Wi-Fi shifting via `CoreWLAN`, zero-overhead app triggers via `NSWorkspace` notifications, and hardened perimeter defense via macOS's native `pfctl` (Packet Filter).
+Built natively in modern **Swift 5.9+ / Swift 6** with **SwiftUI**, it integrates into the macOS Menu Bar via `MenuBarExtra`, providing visual status through a dynamic posture-aware security shield, 1-click posture cycling, autonomous Wi-Fi shifting via `CoreWLAN`, zero-overhead app triggers via `NSWorkspace` notifications, and hardened perimeter defense via macOS's native `pfctl` (Packet Filter).
 
 ---
 
@@ -13,7 +13,7 @@ Built natively in modern **Swift 5.9+ / Swift 6** with **SwiftUI**, it integrate
 ```mermaid
 graph TB
     subgraph "User Space (Unprivileged)"
-        UI["MenuBarExtra (SwiftUI)<br/>Top Menu Bar Status Indicator"]
+        UI["MenuBarExtra (SwiftUI)<br/>Dynamic Security Shield Indicator"]
         GUI["Security Cockpit Window<br/>Multi-Tab Preferences"]
         CLI["postureflow CLI<br/>Terminal Command Tool"]
         
@@ -55,7 +55,7 @@ graph TB
 
 | Capability | Linux (`PostureFlow`) | macOS (`PostureFlow for Mac`) | Technical Implementation in Swift |
 | :--- | :--- | :--- | :--- |
-| **Top Status Indicator** | `org.kde.StatusNotifierItem` + `D-Bus` | **SwiftUI `MenuBarExtra`** | Native menu bar extra with SF Symbols & dynamic color accents |
+| **Top Status Indicator** | `org.kde.StatusNotifierItem` + `D-Bus` | **SwiftUI `MenuBarExtra`** | Native security shield glyphs (`checkmark.shield.fill`, `shield.lefthalf.filled`, `shield.checkerboard`, `lock.shield.fill`) |
 | **Firewall Engine** | `ufw` / `iptables` | **`pfctl` (Packet Filter)** | Dedicated anchor rules (`/etc/pf.anchors/com.postureflow`) |
 | **Corporate VPN Trust** | Whitelist `tun+`, `wg+`, `tailscale+` | Whitelist **`utun*`** interfaces | Stateful pass rules on all active `utun` virtual devices |
 | **Network Sensing (Auto-Flow)**| `NetworkManager` D-Bus polling | **`CoreWLAN` + `NWPathMonitor`** | Pure event-driven callbacks (0% CPU polling) |

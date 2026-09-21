@@ -17,7 +17,7 @@ Welcome to the official **PostureFlow** Wiki! Here you will find project trackin
 
 * **[[Installation-Ubuntu-PopOS]]** — Official Debian package (`.deb`) and automated script installation/uninstallation guide for **Ubuntu 24.04 LTS** and **Pop!_OS 24.04 LTS (COSMIC)**.
 * **[[Installation-Windows-11]]** — Official automated PowerShell installation and uninstallation guide for **Windows 11 (24H2 / 23H2 x86_64)**.
-* **[[Installation-macOS]]** — Official universal package installation and uninstallation guide for **macOS 15 Sequoia** and **macOS 14 Sonoma** (Apple Silicon & Intel).
+* **[[Installation-macOS]]** — Official universal package installation and uninstallation guide for **macOS 27**, **macOS 15 Sequoia**, and **macOS 14 Sonoma** (Apple Silicon & Intel).
 
 
 ---
