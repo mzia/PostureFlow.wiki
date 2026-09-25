@@ -63,6 +63,10 @@ graph TB
 | **CPU / Hardware Power** | Intel P-state EPP / `system76-power` | **Apple Silicon QoS + `pmset`** | Low Power Mode (`pmset -a lowpowermode`), `displaysleep` |
 | **Battery Telemetry** | Linux Sysfs `/sys/class/power_supply/` | **`IOPSGetPowerSourceDescription`** | Native `IOPowerSources` C-API bridge |
 | **Privilege Model** | D-Bus System Daemon + Polkit | **Privileged Helper via Mach XPC** | macOS 13+ `SMAppService.daemon` with Mach port XPC |
+| **Anti-Evil Twin Defense** | Gateway ARP fingerprinting | **CoreWLAN BSSID + ARP MAC** | Compares BSSID & default gateway ARP against trusted network profiles |
+| **Credential Cloaking** | Memory purge & chmod | **SSH agent purge + chmod 000** | Purges `ssh-agent -D`, revokes `~/.aws/credentials`, locks 1Password/Bitwarden |
+| **Encrypted DNS & Anti-Leak** | `systemd-resolved` drop-ins | **`scutil` + `pfctl` port 53 drop** | Quad9 / Cloudflare DoT/DNSSEC; drops plain-text port 53 in Travel mode |
+| **Global Shortcuts & Siri** | Desktop environment keybindings | **App Intents & NSEvent Global Hotkeys** | `⌃⌥⌘1-4`, `⌃⌥⌘K`, Apple Shortcuts App & Siri voice commands |
 
 ---
 
